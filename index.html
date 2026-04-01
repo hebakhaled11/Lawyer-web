@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتب المحامي - الاستشارات القانونية</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<style>
+    *
+    {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0a0e1a 0%, #0f1322 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1f2e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #c7a252, #9b7b3c);
+            border-radius: 10px;
+        }
+
+        /* Header & Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            border-bottom: 1px solid rgba(199, 162, 82, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #c7a252, #e8c78e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: #c7a252;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #c7a252;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .contact-box {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    padding: 10px 15px;
+    border-radius: 50px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.4);
+    z-index: 999;
+    animation: fadeInUp 0.6s ease;
+}
+
+.contact-text {
+    color: #fff;
+    font-size: 13px;
+}
+
+.contact-text strong {
+    color: gold;
+}
+
+.icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+
+.social-container {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 999;
+}
+
+/* الشكل العام */
+.social-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 10px 30px rgba(0,0,0,0.3),
+    inset 0 0 10px rgba(255,255,255,0.2);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow Layer */
+.social-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, transparent, rgba(255,255,255,0.3));
+  opacity: 0;
+  transition: 0.4s;
+}
+
+/* Hover Effect 🔥 */
+.social-btn:hover {
+  transform: translateY(-8px) scale(1.08);
+  box-shadow: 
+    0 15px 40px rgba(0,0,0,0.5),
+    inset 0 0 15px rgba(255,255,255,0.3);
+}
+
+.social-btn:hover::before {
+  opacity: 1;
+}
+
+/* Facebook */
+.facebook {
+  background: linear-gradient(135deg, #1877f2, #0d47a1);
+}
+
+/* WhatsApp */
+.whatsapp {
+  background: linear-gradient(135deg, #25D366, #075e54);
+}
+
+/* نبض الواتساب (attention 😏) */
+.whatsapp::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: rgba(37, 211, 102, 0.4);
+  animation: pulse 2s infinite;
+  z-index: -1;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(10, 14, 26, 0.9), rgba(15, 19, 34, 0.95)), url('https://images.unsplash.com/photo-1589391886645-d51941baf7fb?ixlib=rb-4.0.3');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 span {
+            color: #c7a252;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #c7a252, #9b7b3c);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(199, 162, 82, 0.3);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 5%;
+            background: #0f1322;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(135deg, #c7a252, #9b7b3c);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #1a1f2e, #151a28);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(199, 162, 82, 0.2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(199, 162, 82, 0.5);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #c7a252;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, #0a0e1a, #0f1322);
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content h2 span {
+            color: #c7a252;
+        }
+
+        .about-content p {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #c7a252;
+        }
+
+        /* Attorneys Section */
+        .attorneys {
+            padding: 6rem 5%;
+            background: #0f1322;
+        }
+
+        .attorneys-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .attorney-card {
+            background: linear-gradient(135deg, #1a1f2e, #151a28);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .attorney-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .attorney-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .attorney-info {
+            padding: 1.5rem;
+        }
+        .attorney-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .attorney-info p {
+            color: #c7a252;
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            color: #fff;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #c7a252;
+        }
+
+       .why-us {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #0a0a0a, #111);
+    text-align: center;
+    color: #fff;
+}
+
+.why-us h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: gold;
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.box {
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    width: 250px;
+    border-radius: 15px;
+    transition: 0.3s;
+    backdrop-filter: blur(5px);
+}
+
+.box:hover {
+    transform: translateY(-10px);
+    background: rgba(255,255,255,0.1);
+}
+
+.box h3 {
+    margin-bottom: 10px;
+    color: gold;
+}
+
+.cta-btn {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 12px 25px;
+    background: linear-gradient(135deg, gold, #d4af37);
+    color: #000;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.cta-btn:hover {
+    transform: scale(1.1);
+}
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #0a0e1a, #0f1322);
+            padding: 3rem 5% 1rem;
+            border-top: 1px solid rgba(199, 162, 82, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #c7a252;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(199, 162, 82, 0.2);
+            color: #aaa;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 14, 26, 0.95);
+                flex-direction: column;
+                padding: 2rem;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+</style>
+<body>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>المكتب القانوني</h1>
+                <p>للإستشارات القانونية</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#about">عن المكتب</a></li>
+                <li><a href="#attorneys">المحامون</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+   <div class="social-container">
+
+  <!-- Facebook -->
+  <a href="https://www.facebook.com/share/1Cg41XAWLB/" 
+     class="social-btn facebook" 
+     target="_blank">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/201011438720" 
+     class="social-btn whatsapp" 
+     target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>مكتب المحامي <span>ايهاب خالد </span></h1>
+            <p>خبرة قانونية في مختلف المجالات القانونية، نقدم لكم أفضل الخدمات القانونية والاستشارات المهنية</p>
+            <a href="https://wa.me/201011438720" target="_blank" class="btn">
+        احصل علي استشاره قانونيه
+    </a>
+        </div>
+    </section>
+
+<!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="../html/img.jpg" alt="مكتب المحامي">
+            </div>
+            <div class="about-content">
+                <h2>عن <span>المكتب القانوني</span></h2>
+                <p>نحن مكتب قانوني رائد يضم نخبة من أفضل المحامين والمستشارين القانونيين ذوي الخبرة الواسعة في مختلف التخصصات القانونية. نقدم خدماتنا للعملاء من الأفراد والشركات والمؤسسات.</p>
+                <p>نؤمن بأن العدالة هي أساس المجتمعات، ونسعى جاهدين لتحقيق أفضل النتائج لعملائنا من خلال الدقة والالتزام والشفافية في جميع أعمالنا القانونية.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2 class="section-title">خدماتنا القانونية</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-gavel"></i>
+                </div>
+                <h3>القضاء والمرافعات</h3>
+                <p>التمثيل القانوني أمام جميع درجات التقاضي والمحاكم بكفاءة عالية</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3>القانون التجاري</h3>
+                <p>الاستشارات القانونية للشركات والعقود التجارية والمنازعات</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>القانون العقاري</h3>
+                <p>خدمات قانونية متكاملة في مجال العقارات والتسجيل العقاري</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <h3>الأحوال الشخصية</h3>
+                <p>قضايا الزواج والطلاق والحضانة والنفقة والميراث</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3>قانون العمل</h3>
+                <p>المنازعات العمالية وعقود العمل وحقوق العمال وأصحاب الأعمال</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <h3>التحكيم الدولي</h3>
+                <p>خدمات التحكيم التجاري الدولي وتسوية المنازعات بالطرق الودية</p>
+            </div>
+        </div>
+    </section>
+
+    
+
+<section id="services" class="services">
+<h2 class="section-title">لماذا تختارنا</h2>
+
+    <div class="features">
+
+        <div class="service-card">
+            <h3>⚖️ خبرة قانونية</h3>
+            <p>نقدم استشارات مبنية على خبرة قوية</p>
+                <p> في مختلف القضايا القانونية.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>🔒 سرية تامة</h3>
+            <p>نضمن الحفاظ على خصوصية</p>
+                <p> جميع بيانات واستشارات العملاء.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>⚡ سرعة الرد</h3>
+            <p>نلتزم بالرد السريع على</p>
+                <p> جميع الاستفسارات عبر واتساب.</p>
+        </div>
+
+    </div>
+
+
+</section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>المكتب القانوني</h3>
+                <p>نقدم خدمات قانونية متكاملة بأعلى معايير الجودة والاحترافية</p>
+            
+                
+
+            </div>
+            <div class="footer-section">
+                <h3>ارقام التواصل</h3>
+                <p><a href="#home" style="color: #aaa; text-decoration: none;">الرئيسية</a></p>
+                <p><a href="#services" style="color: #aaa; text-decoration: none;">خدماتنا</a></p>
+                <p><a href="#about" style="color: #aaa; text-decoration: none;">عن المكتب</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>تابعنا</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#"><i class="fab fa-linkedin fa-lg"></i></a>
+                    <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+    
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu after click
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Header Background on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(10, 14, 26, 0.98)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'rgba(10, 14, 26, 0.95)';
+            }
+        });
+
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('شكراً لتواصلك معنا! سنقوم بالرد عليك في أقرب وقت ممكن.');
+            contactForm.reset();
+        });
+
+        // Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animations to elements
+        const animatedElements = document.querySelectorAll('.service-card, .attorney-card, .about-container, .contact-container');
+        animatedElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
